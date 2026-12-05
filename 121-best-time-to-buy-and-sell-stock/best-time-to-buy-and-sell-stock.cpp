@@ -1,5 +1,6 @@
 class Solution {
 public:
+// O(n) SC approach 
     int maxProfit(vector<int>& prices) {
         int n = prices.size();
         int profit = 0;
