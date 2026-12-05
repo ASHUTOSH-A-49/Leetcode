@@ -1,17 +1,14 @@
 class Solution {
 public:
-// O(n) SC approach 
+// O(1) SC approach 
     int maxProfit(vector<int>& prices) {
         int n = prices.size();
         int profit = 0;
-        vector<int> maxsuff(n);
-        maxsuff[n-1] = prices[n-1];
+        int maxi = prices[n-1];
         for(int i = n-2;i>=0;i--){
-            maxsuff[i] = max(prices[i],maxsuff[i+1]);
-        }
-        for(int i = 0;i<n-1;i++){
-            int curr = maxsuff[i+1]-prices[i];
+            int curr = maxi-prices[i];
             profit = max(profit,curr);
+            maxi = max(maxi,prices[i]);
         }
         return profit;
     }
