@@ -2,6 +2,8 @@ class Solution {
 public:
 //Tabulation
     int maxProfit(vector<int>& prices) {
+        ios_base::sync_with_stdio(false);
+        cin.tie(nullptr);
         int n = prices.size();
         vector<vector<vector<int>>> dp(n + 1, vector<vector<int>>(2, vector<int>(3, 0)));
         //base cases
