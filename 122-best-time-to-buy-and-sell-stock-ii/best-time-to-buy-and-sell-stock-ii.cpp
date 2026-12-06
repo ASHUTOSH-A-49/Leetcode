@@ -1,18 +1,19 @@
 class Solution {
 public:
     vector<vector<int>> dp;
-    //TABULATION 
+    //TABULATION with space optimizn
     int maxProfit(vector<int>& prices) {
         int n = prices.size();
         dp.assign(n+1, vector<int>(2));
-        dp[n][1] = 0;
-        dp[n][0] = 0;
+        int take = 0,notTake = 0;
         for(int i = n-1;i>=0;i--){
             //holding 
-            dp[i][1] = max(prices[i]+dp[i+1][0], dp[i+1][1]);
+            int take1 = max(prices[i]+notTake,take);
             //not holding 
-            dp[i][0] = max(-prices[i]+dp[i+1][1],dp[i+1][0]);
+            int notTake1 = max(-prices[i]+take,notTake);
+            take = take1;
+            notTake = notTake1;
         }
-        return dp[0][0];
+        return notTake;
     }
 };
