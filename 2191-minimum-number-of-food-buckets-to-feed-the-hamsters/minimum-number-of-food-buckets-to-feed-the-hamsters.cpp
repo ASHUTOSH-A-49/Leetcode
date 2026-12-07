@@ -23,6 +23,8 @@ int solve(int i,string & s,int prev){
     return dp[i][prev] =  min(take,skip);
 }
     int minimumBuckets(string hamsters) {
+        ios_base::sync_with_stdio(0);
+        cin.tie(0);
         int check = true;
         int n = hamsters.size();
         dp.assign(n,vector<int>(2,-1));
