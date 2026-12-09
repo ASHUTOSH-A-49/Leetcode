@@ -1,5 +1,6 @@
 class Solution {
 public:
+//simplest - 2 loops and one lis 1-d space loop
     int lengthOfLIS(vector<int>& nums) {
         int n = nums.size();
         vector<int> LIS(n,1);
