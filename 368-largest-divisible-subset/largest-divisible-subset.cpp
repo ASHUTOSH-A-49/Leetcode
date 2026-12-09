@@ -1,5 +1,6 @@
 class Solution {
 public:
+//done by purely self and intuition , slight hint from topic (sorting) - kudos to me
     vector<int> largestDivisibleSubset(vector<int>& nums) {
         int n = nums.size();
         sort(nums.begin(),nums.end());
