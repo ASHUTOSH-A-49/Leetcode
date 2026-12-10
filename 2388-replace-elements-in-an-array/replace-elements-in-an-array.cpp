@@ -10,6 +10,7 @@ public:
             auto u = v1[0],v = v1[1];
             int idx = mp[u];
             nums[idx] = v;
+            mp.erase(u);
             mp[v] = idx;
         }
         return nums;
