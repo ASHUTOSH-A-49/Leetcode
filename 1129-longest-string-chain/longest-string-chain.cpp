@@ -21,6 +21,7 @@ int LCS(string &text1, string &text2) {
         int n = words.size();
         sort(words.begin(),words.end(), [](const string& a, const string& b) {
         return a.length() < b.length();
+        //sort string by length
     });
         vector<int> LIS(n,1);
         for(int i = 0;i<n;i++){
