@@ -7,7 +7,7 @@ public:
       int mini = INT_MAX;
       int n = arr.size();
       for(int k = i+1;k<j;k++){
-          int steps = arr[j]-arr[i]; //immediate matrix multiplication step
+          int steps = arr[j]-arr[i]; //immediate split step
           steps+= solve(i,k,arr)+solve(k,j,arr); //deeper steps summation
           mini = min(mini,steps);
       }
